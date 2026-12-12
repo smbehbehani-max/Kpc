@@ -321,10 +321,10 @@ ul.gates{list-style:none;margin:4px 0 10px;padding:0;display:flex;flex-direction
 <div id="spPct">0<small>%</small></div>
 <script>
 (function(){var sp=document.getElementById('splash'),pc=document.getElementById('spPct'),mp=document.getElementById('spMaskPath'),lq=document.getElementById('spLiquid'),wd=document.getElementById('spWide'),co=document.getElementById('spCore'),h1=document.getElementById('spHead'),h2=document.getElementById('spHead2'),all=document.getElementById('spAll');
-var L=mp.getTotalLength(),T=500,t0=performance.now(),loaded=false,ready=false,shown=-1,end=0,done=false;
+var L=mp.getTotalLength(),T=1800,t0=performance.now(),loaded=false,ready=false,shown=-1,end=0,done=false;
 function setP(p){var d=(L*p)+' '+(L+1);mp.style.strokeDasharray=d;lq.style.strokeDasharray=d;wd.style.strokeDasharray=d;co.style.strokeDasharray=d;var pt=mp.getPointAtLength(L*p);[h1,h2].forEach(function(c){c.setAttribute('cx',pt.x);c.setAttribute('cy',pt.y)});var n=Math.floor(p*100);if(n!==shown){shown=n;pc.firstChild.nodeValue=n;sp.setAttribute('aria-valuenow',n)}}
 function ok(){if(ready)return true;var v=document.getElementById('view');ready=loaded&&!!v&&!v.querySelector('.boot');return ready}
-function frame(now){if(done)return;var k=Math.min(1,(now-t0)/T),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2,p=e;if(k>=1&&!ok())p=.99;setP(Math.min(p,ok()?1:.99));
+function frame(now){if(done)return;var k=Math.min(1,(now-t0)/T),e=k,p=e;if(k>=1&&!ok())p=.99;setP(Math.min(p,ok()?1:.99));
  if(k>=1&&ok()){setP(1);if(!end)end=now;var f=Math.min(1,(now-end)/250);all.setAttribute('opacity',f);[wd,lq,co,h1,h2].forEach(function(x){x.style.opacity=(1-f)*(x===wd?.22:x===lq?.5:.8)});if(f>=1){done=true;setTimeout(function(){sp.classList.add('out');setTimeout(function(){sp.remove()},700)},120);return}}
  requestAnimationFrame(frame)}
 setP(0);requestAnimationFrame(frame);addEventListener('load',function(){loaded=true});
